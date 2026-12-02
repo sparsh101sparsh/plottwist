@@ -1,0 +1,18 @@
+.story-map { display: block; width: 100%; height: clamp(16rem,48vw,31rem); margin-top: .55rem; background: var(--panel); border: 1px solid var(--border); touch-action: none; cursor: grab; }
+.story-map:active{ cursor: grabbing; }
+.map-edge { fill: none; stroke: #667378; stroke-width: 1.7; }
+
+.map-edge.related-edge { stroke: var(--accent); stroke-width: 2.1; }
+
+.arrow-head { fill: #91a4ad; }
+
+.map-node { cursor: pointer; }
+.map-node rect { stroke: #607279; fill: var(--raised); }
+
+.map-node[aria-pressed="true"] rect, .map-node:focus rect { stroke: var(--accent); stroke-width: 2.5; }
+
+.map-ending rect { stroke-dasharray: 4 2; }
+
+.map-node text{ fill: var(--text); font: 13px system-ui,sans-serif; pointer-events: none; }
+.map-node .map-caption { fill: var(--muted); font-size: 11px; }
+.map-inspector { margin-top: .8rem; }
