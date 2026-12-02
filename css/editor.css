@@ -1,10 +1,12 @@
 .editor-grid{ display: grid; grid-template-columns: minmax(9rem, 14rem) minmax(0,1fr); gap: .8rem 1.35rem; margin-top: .7rem; }
 .editor-grid > *{ min-width: 0; }
+.editor-grid > :first-child { border-right: 1px solid var(--border); padding-right: .8rem; }
 
-.editor-grid > :first-child{ border-right: 1px solid var(--border); padding-right: .8rem; }
-
-.editor-grid h2 { margin-top: .2rem; }
+.editor-grid h2{ margin-top: .2rem; }
 @media (max-width: 700px) {
   .editor-grid { grid-template-columns: minmax(0,1fr); }
+
   .editor-grid > :first-child{ border-right: 0; border-bottom: 1px solid var(--border); padding-bottom: .55rem; }
 }
+.choices-editor{ margin-top: 1.25rem; border-top: 1px solid var(--border); padding-top: .7rem; }
+.choices-editor li .row { margin-top: .32rem; }
