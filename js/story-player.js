@@ -1,0 +1,27 @@
+import { availableChoices,beginStory , currentScene, followChoice, goBack } from "./progress-manager.js";
+import { action, blank, el, navLink, row} from "./utilities.js"; 
+
+export function playerView(ctx,story,progress,save,mode){ 
+  if(!story) return el("section",{},el("h1",{},"Story Player"),blank("This story is unavailable."));
+   const scene=currentScene(story,progress);
+  if(!scene) return el("section",{},el("h1",{},story.title),blank("This story needs a starting scene."),
+    navLink("Return to My Stories","library")); 
+  const options=availableChoices(story,progress);
+  const ending=scene.type==="ending" ? scene.ending : null;
+  const visited=new Set(progress.trail.map(item=>item.sceneId));
+  return el("article",{class:"reader"},
+    el("p",{class:"muted"},story.title+(story.author ? " · "+story.author : "")+(mode==="preview" ? " · Preview" : "")),
+    el("h1",{},scene.title),
+    el("p",{class:"narrative prose"},scene.content || "This scene has no narrative yet."),
+    ending ? el("section",{class:"ending"},el("p",{class:"muted"},ending.kind),
+      ending.title!==scene.title ? el("h2",{},ending.title) : null,
+      ending.description ? el("p",{class:"prose"},ending.description) : null,
+      row(navLink("Return to My Stories","library",[],"button"))) : 
+      options.length ? el("div",{class:"reader-choices"},options.map(choice=>action(ctx,choice.text,()=>
+        save(followChoice(story,progress,choice.id))))) : blank("No playable choices are available in this scene."),
+    row(action(ctx,"Previous scene",()=>save(goBack(progress)),{disabled:progress.trail.length<2}),
+      action(ctx,"Restart story",()=>save(beginStory(story,progress.discovered)))),
+    el("p",{class:"muted"},(progress.trail.length-1)+" choices made · "+visited.size+" scenes visited"),
+    progress.trail.length>1 ? el("details",{},el("summary",{},"Choice history"),
+      el("ol",{},progress.trail.slice(1).map(item=>el("li",{},item.choiceText)))) : null);
+}

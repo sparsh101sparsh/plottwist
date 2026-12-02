@@ -1,0 +1,9 @@
+.reader { max-width: 43rem; margin: 0 auto; }
+.reader h1 { margin-top: .2rem; font-size: 1.85rem; }
+
+.narrative{ font: 1.13rem/1.7 Georgia,serif; margin: .85rem 0 1.1rem; }
+.reader-choices { display: grid; gap: .45rem; margin-bottom: 1rem; }
+.reader-choices button { text-align: left; overflow-wrap: anywhere; }
+
+.ending { border-left: 2px solid var(--accent); background: var(--panel); padding: .45rem .8rem .65rem; margin-bottom: 1rem; }
+.reader details{ margin-top: .8rem; }
