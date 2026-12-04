@@ -1,15 +1,22 @@
-.reader{ max-width: 43rem; margin: 0 auto; }
+.reader { max-width: 43rem; margin: 0 auto; }
+
 .reader h1{ margin-top: .2rem; font-size: 1.85rem; }
-.narrative { font: 1.13rem/1.7 Georgia,serif; margin: .85rem 0 1.1rem; }
-.reader-choices { display: grid; gap: .45rem; margin-bottom: 1rem; }
+.narrative{ font: 1.13rem/1.7 Georgia,serif; margin: .85rem 0 1.1rem; }
+
+.reader-choices{ display: grid; gap: .45rem; margin-bottom: 1rem; }
 .reader-choices button{ text-align: left; overflow-wrap: anywhere; }
 .ending{ border-left: 2px solid var(--accent); background: var(--panel); padding: .45rem .8rem .65rem; margin-bottom: 1rem; }
 
 .reader details{ margin-top: .8rem; }
 .reader-larger .narrative{ font-size: 1.35rem; }
-.reader-focus .shell { grid-template-columns: minmax(0,1fr); }
-
+.reader-focus .shell{ grid-template-columns: minmax(0,1fr); }
 .reader-focus .shell > aside { display: none; }
-
 .check-label{ display: inline-flex; align-items: center; gap: .45rem; }
 .check-label input{ width: auto; }
+.reading-scene{ padding: .12rem .8rem; margin-bottom: .7rem; }
+
+.background-plain{ padding-inline: 0; }
+
+.background-paper { background: #e8dfd0; color: #2e2a24; }
+.background-forest { background: #223026; color: #ecf1e7; }
+.background-night { background: #202733; color: #e9edf5; }
